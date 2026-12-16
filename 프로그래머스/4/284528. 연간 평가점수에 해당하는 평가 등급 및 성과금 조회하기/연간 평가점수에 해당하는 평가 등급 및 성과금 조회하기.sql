@@ -1,0 +1,18 @@
+-- 코드를 작성해주세요
+SELECT A.EMP_NO, EMP_NAME, GRADE, 
+    CASE GRADE
+        WHEN 'S' THEN SAL * 0.2
+        WHEN 'A' THEN SAL * 0.15
+        WHEN 'B' THEN SAL * 0.1
+        WHEN 'C' THEN SAL * 0
+    END AS BONUS
+FROM HR_EMPLOYEES A JOIN (SELECT EMP_NO,
+    CASE 
+        WHEN SUM(SCORE)/2 >= 96 THEN 'S'
+        WHEN SUM(SCORE)/2 >= 90 THEN 'A'
+        WHEN SUM(SCORE)/2 >= 80 THEN 'B'
+        ELSE 'C'
+    END AS GRADE        
+FROM HR_GRADE
+GROUP BY EMP_NO) B ON A.EMP_NO = B.EMP_NO
+ORDER BY EMP_NO
