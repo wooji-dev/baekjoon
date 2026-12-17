@@ -1,26 +1,29 @@
+# 입력부터 출력까지 직접 작성해 보세요.
 import sys
+input = sys.stdin.readline
 
-sugar = int(sys.stdin.readline().strip())
-answer = 0
-add_num = [3,5]
-dp = [[3,5]]
+num = int(input())
+arr = set([0])
 
-if sugar == 3 or sugar == 5:
-    print(1)
-else:
+#               3, 5
+#          3+3, 3+5, 5+5
+#   3+3+3, 3+3+5, 3+5+5, 5+5+5
+
+def dp(arr, num):
+    flag = 0
+    
     while True:
-        prev = len(dp) - 1
-        cur = []
-        for i in dp[prev]:
-            for j in add_num:
-                if i+j not in cur:
-                    cur.append(i+j)
-
-        dp.append(cur)
-        if sugar in cur:
-            print(len(dp))
-            break
-
-        if cur[0] > sugar:
-            print(-1)
-            break
+        if min(arr) > num: 
+            return -1
+            
+        flag += 1
+        new_arr = set()
+        
+        for i in arr:
+            if i + 3 == num or i + 5 == num:
+                return flag
+            new_arr.add(i+3)
+            new_arr.add(i+5)
+        arr = new_arr
+        
+print(dp(arr, num))    
