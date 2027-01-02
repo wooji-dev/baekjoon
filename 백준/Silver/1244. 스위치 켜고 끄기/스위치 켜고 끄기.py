@@ -33,10 +33,7 @@ def solution():
         elif t == 2:
             arr = girl(arr, num-1)
     
-    if len(arr)<=20:
-        print(*arr[:len(arr)])
-    else:
-        for i in range(0, len(arr), 20):
+    for i in range(0, len(arr), 20):
             print(*arr[i : i + 20])
     
 solution()
